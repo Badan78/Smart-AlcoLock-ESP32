@@ -42,7 +42,7 @@ Poți urmări funcționarea completă a prototipului (detecția pe praguri, afi�
 ## Prototip real
 
 <p align="center">
-  <img src="imagini/Circuit.png" alt="Prototip fizic Smart AlcoLock pe breadboard" width="600">
+  <img src="imagini/CIrcuit.png" alt="Prototip fizic Smart AlcoLock pe breadboard" width="600">
 </p>
 
 ---
