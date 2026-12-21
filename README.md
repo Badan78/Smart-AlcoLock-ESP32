@@ -1,5 +1,3 @@
-# Etilotest---Smart_AlcoLock
-
 <h1 align="center">Smart AlcoLock — Etilotest Smart cu ESP32</h1>
 
 <p align="center">
@@ -44,7 +42,7 @@ Poți urmări funcționarea completă a prototipului (detecția pe praguri, afi�
 ## Prototip real
 
 <p align="center">
-  <img src="imagini/circuit.png" alt="Prototip fizic Smart AlcoLock pe breadboard" width="600">
+  <img src="imagini/Circuit.png" alt="Prototip fizic Smart AlcoLock pe breadboard" width="600">
 </p>
 
 ---
