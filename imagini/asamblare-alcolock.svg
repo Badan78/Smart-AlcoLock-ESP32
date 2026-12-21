@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-label="Animatie asamblare Smart AlcoLock ESP32">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220" />
+      <stop offset="100%" stop-color="#132033" />
+    </linearGradient>
+    <linearGradient id="espShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+    <linearGradient id="mqOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <radialGradient id="meshGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#94A3B8" />
+      <stop offset="70%" stop-color="#64748B" />
+      <stop offset="100%" stop-color="#334155" />
+    </radialGradient>
+    <pattern id="bgGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E293B" stroke-width="0.7" opacity="0.6" />
+    </pattern>
+    <pattern id="bbHoles" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect x="4" y="4" width="3.5" height="3.5" rx="0.8" fill="#94A3B8" />
+    </pattern>
+    <pattern id="mqMesh" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M 4 0 L 0 0 0 4" fill="none" stroke="#1E293B" stroke-width="0.7" opacity="0.65" />
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+    <filter id="glowTeal" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowRed" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .part-bb   { animation: dropBB 11s ease-out infinite; }
+    .part-esp  { animation: dropESP 11s ease-out infinite; }
+    .part-mq3  { animation: dropMQ3 11s ease-out infinite; }
+    .part-buz  { animation: dropBUZ 11s ease-out infinite; }
+    .part-oled { animation: dropOLED 11s ease-out infinite; }
+
+    @keyframes dropBB   { 0% { opacity: 0; transform: translate(0, 18px); } 7%, 93% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; } }
+    @keyframes dropESP  { 0%, 8% { opacity: 0; transform: translate(-24px, -18px); } 15%, 93% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; } }
+    @keyframes dropMQ3  { 0%, 16% { opacity: 0; transform: translate(0, -26px); } 23%, 93% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; } }
+    @keyframes dropBUZ  { 0%, 24% { opacity: 0; transform: translate(0, -24px); } 31%, 93% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; } }
+    @keyframes dropOLED { 0%, 32% { opacity: 0; transform: translate(24px, -18px); } 39%, 93% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; } }
+
+    .wire { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 660; stroke-dashoffset: 660; }
+    .wire-1 { animation: drawWire1 11s ease-in-out infinite; }
+    .wire-2 { animation: drawWire2 11s ease-in-out infinite; }
+    .wire-3 { animation: drawWire3 11s ease-in-out infinite; }
+
+    @keyframes drawWire1 { 0%, 40% { stroke-dashoffset: 660; opacity: 0; } 41% { opacity: 1; } 48%, 93% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes drawWire2 { 0%, 44% { stroke-dashoffset: 660; opacity: 0; } 45% { opacity: 1; } 52%, 93% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes drawWire3 { 0%, 48% { stroke-dashoffset: 660; opacity: 0; } 49% { opacity: 1; } 56%, 93% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+    .power-on    { animation: powerOn 11s linear infinite; }
+    .badge-build { animation: badgeBuild 11s linear infinite; }
+    .oled-ok     { animation: stateOK 11s linear infinite; }
+    .oled-warn   { animation: stateWARN 11s linear infinite; }
+    .oled-alarm  { animation: stateALARM 11s linear infinite; }
+    .wave-warn   { animation: pulseWarn 11s linear infinite; }
+    .wave-alarm  { animation: pulseAlarm 11s linear infinite; }
+    .vapor       { animation: vaporAnim 11s ease-in-out infinite; }
+    .prog-bar    { transform-origin: 0 0; animation: progScale 11s linear infinite; }
+
+    @keyframes powerOn    { 0%, 55% { opacity: 0; } 57%, 93% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes badgeBuild { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+    @keyframes stateOK    { 0%, 56% { opacity: 0; } 58%, 68% { opacity: 1; } 69%, 100% { opacity: 0; } }
+    @keyframes stateWARN  { 0%, 68% { opacity: 0; } 70%, 80% { opacity: 1; } 81%, 100% { opacity: 0; } }
+    @keyframes stateALARM { 0%, 80% { opacity: 0; } 82%, 93% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @keyframes pulseWarn  { 0%, 69% { opacity: 0; } 71%, 77% { opacity: 0.9; } 74% { opacity: 0.15; } 80%, 100% { opacity: 0; } }
+    @keyframes pulseAlarm { 0%, 80% { opacity: 0; } 82%, 84%, 86%, 88%, 90%, 92% { opacity: 1; } 83%, 85%, 87%, 89%, 91% { opacity: 0.25; } 94%, 100% { opacity: 0; } }
+    @keyframes vaporAnim  { 0%, 67% { opacity: 0; transform: translate(0, 8px); } 72%, 91% { opacity: 0.85; transform: translate(0, -4px); } 95%, 100% { opacity: 0; transform: translate(0, -10px); } }
+    @keyframes progScale  {
+      0%   { transform: scaleX(0); fill: #2DD4BF; opacity: 1; }
+      56%  { transform: scaleX(0.56); fill: #2DD4BF; opacity: 1; }
+      68%  { transform: scaleX(0.71); fill: #22C55E; opacity: 1; }
+      80%  { transform: scaleX(0.85); fill: #F59E0B; opacity: 1; }
+      93%  { transform: scaleX(1); fill: #EF4444; opacity: 1; }
+      100% { transform: scaleX(1); fill: #EF4444; opacity: 0; }
+    }
+  </style>
+
+  
+  <rect x="0" y="0" width="800" height="440" rx="16" fill="url(#bgGrad)" />
+  <rect x="0" y="0" width="800" height="440" rx="16" fill="url(#bgGrid)" />
+  <rect x="1" y="1" width="798" height="438" rx="15" fill="none" stroke="#1E293B" stroke-width="2" />
+
+  
+  <text x="36" y="38" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#2DD4BF" letter-spacing="1.4">PROTOTIP AUTONOM ESP32</text>
+  <text x="36" y="64" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Arial, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">Smart AlcoLock — Auto-Asamblare Hardware</text>
+
+  
+  <g class="badge-build">
+    <rect x="572" y="28" width="192" height="30" rx="15" fill="#1E293B" stroke="#334155" stroke-width="1" />
+    <circle cx="590" cy="43" r="4.5" fill="#2DD4BF" />
+    <text x="603" y="47" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#CBD5E1">ASAMBLARE CIRCUIT...</text>
+  </g>
+  <g class="power-on" opacity="0">
+    <rect x="554" y="28" width="210" height="30" rx="15" fill="#0F2E2B" stroke="#14B8A6" stroke-width="1.2" />
+    <circle cx="572" cy="43" r="4.5" fill="#2DD4BF" filter="url(#glowTeal)" />
+    <text x="585" y="47" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#5EEAD4">WI-FI AP • 192.168.4.1</text>
+  </g>
+
+  
+  <g class="part-bb" filter="url(#softShadow)">
+    <rect x="225" y="216" width="380" height="145" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" />
+    <line x1="240" y1="230" x2="590" y2="230" stroke="#EF4444" stroke-width="2" opacity="0.8" />
+    <line x1="240" y1="238" x2="590" y2="238" stroke="#3B82F6" stroke-width="2" opacity="0.8" />
+    <line x1="240" y1="340" x2="590" y2="340" stroke="#EF4444" stroke-width="2" opacity="0.8" />
+    <line x1="240" y1="348" x2="590" y2="348" stroke="#3B82F6" stroke-width="2" opacity="0.8" />
+    <rect x="235" y="284" width="360" height="10" rx="2" fill="#CBD5E1" />
+    <rect x="242" y="246" width="346" height="34" fill="url(#bbHoles)" />
+    <rect x="242" y="298" width="346" height="34" fill="url(#bbHoles)" />
+  </g>
+
+  
+  <g class="part-esp" filter="url(#softShadow)">
+    <rect x="44" y="172" width="146" height="190" rx="7" fill="#18181B" stroke="#3F3F46" stroke-width="1.5" />
+    <circle cx="54" cy="182" r="3" fill="#0B1220" stroke="#D97706" stroke-width="1.2" />
+    <circle cx="180" cy="182" r="3" fill="#0B1220" stroke="#D97706" stroke-width="1.2" />
+    <circle cx="54" cy="352" r="3" fill="#0B1220" stroke="#D97706" stroke-width="1.2" />
+    <circle cx="180" cy="352" r="3" fill="#0B1220" stroke="#D97706" stroke-width="1.2" />
+    <path d="M 88 179 h 58 v 16 h -58 z" fill="#27272A" />
+    <path d="M 96 191 v -8 h 8 v 8 h 8 v -8 h 8 v 8 h 8 v -8 h 8 v 8" fill="none" stroke="#D97706" stroke-width="1.5" />
+    <rect x="82" y="199" width="70" height="72" rx="4" fill="url(#espShield)" stroke="#64748B" stroke-width="1" />
+    <text x="117" y="232" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#0F172A">ESP-WROOM</text>
+    <text x="117" y="247" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#0F172A">ESP32</text>
+    <rect x="52" y="202" width="10" height="128" rx="1" fill="#27272A" />
+    <rect x="172" y="202" width="10" height="128" rx="1" fill="#27272A" />
+    <g fill="#EAB308">
+      <circle cx="57" cy="211" r="2.2" /><circle cx="57" cy="223" r="2.2" /><circle cx="57" cy="235" r="2.2" /><circle cx="57" cy="247" r="2.2" /><circle cx="57" cy="259" r="2.2" />
+      <circle cx="57" cy="271" r="2.2" /><circle cx="57" cy="283" r="2.2" /><circle cx="57" cy="295" r="2.2" /><circle cx="57" cy="307" r="2.2" /><circle cx="57" cy="319" r="2.2" />
+      <circle cx="177" cy="211" r="2.2" /><circle cx="177" cy="223" r="2.2" /><circle cx="177" cy="235" r="2.2" /><circle cx="177" cy="247" r="2.2" /><circle cx="177" cy="259" r="2.2" />
+      <circle cx="177" cy="271" r="2.2" /><circle cx="177" cy="283" r="2.2" /><circle cx="177" cy="295" r="2.2" /><circle cx="177" cy="307" r="2.2" /><circle cx="177" cy="319" r="2.2" />
+    </g>
+    <rect x="98" y="343" width="38" height="22" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="1" />
+    <rect x="74" y="325" width="12" height="10" rx="2" fill="#52525B" />
+    <rect x="148" y="325" width="12" height="10" rx="2" fill="#52525B" />
+    <circle cx="117" cy="319" r="3.5" fill="#334155" />
+    <circle cx="117" cy="319" r="3.5" fill="#22C55E" class="power-on" opacity="0" filter="url(#glowTeal)" />
+    <text x="117" y="384" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#CBD5E1">ESP32 DevKit</text>
+  </g>
+
+  
+  <g class="part-mq3" filter="url(#softShadow)">
+    <rect x="275" y="228" width="104" height="96" rx="6" fill="#1D4ED8" stroke="#60A5FA" stroke-width="1.2" />
+    <rect x="267" y="250" width="10" height="52" rx="1" fill="#18181B" />
+    <circle cx="332" cy="276" r="34" fill="url(#mqOrange)" stroke="#9A3412" stroke-width="2" />
+    <circle cx="332" cy="276" r="21" fill="url(#meshGrad)" stroke="#CBD5E1" stroke-width="1.5" />
+    <circle cx="332" cy="276" r="20" fill="url(#mqMesh)" />
+    <text x="332" y="384" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FDBA74">Senzor MQ-3</text>
+    <g class="vapor" opacity="0" stroke="#FDBA74" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M 318 205 Q 312 195 318 185" />
+      <path d="M 332 203 Q 326 191 332 179" />
+      <path d="M 346 205 Q 340 195 346 185" />
+    </g>
+  </g>
+
+  
+  <g class="part-buz" filter="url(#softShadow)">
+    <circle cx="486" cy="276" r="27" fill="#18181B" stroke="#52525B" stroke-width="2" />
+    <circle cx="486" cy="276" r="20" fill="#27272A" />
+    <circle cx="486" cy="276" r="6" fill="#09090B" stroke="#71717A" stroke-width="1" />
+    <text x="500" y="264" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#E2E8F0">+</text>
+    <text x="486" y="384" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#CBD5E1">Buzzer</text>
+    <g class="wave-warn" opacity="0" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round">
+      <path d="M 520 262 A 18 18 0 0 1 520 290" />
+      <path d="M 529 254 A 28 28 0 0 1 529 298" />
+    </g>
+    <g class="wave-alarm" opacity="0" fill="none" stroke="#EF4444" stroke-width="2.6" stroke-linecap="round" filter="url(#glowRed)">
+      <path d="M 520 262 A 18 18 0 0 1 520 290" />
+      <path d="M 529 254 A 28 28 0 0 1 529 298" />
+      <path d="M 538 246 A 38 38 0 0 1 538 306" />
+    </g>
+  </g>
+
+  
+  <g class="part-oled" filter="url(#softShadow)">
+    <rect x="628" y="184" width="136" height="140" rx="7" fill="#1E3A8A" stroke="#3B82F6" stroke-width="1.3" />
+    <g fill="#EAB308">
+      <circle cx="668" cy="194" r="2.5" /><circle cx="686" cy="194" r="2.5" />
+      <circle cx="704" cy="194" r="2.5" /><circle cx="722" cy="194" r="2.5" />
+    </g>
+    <rect x="638" y="208" width="116" height="92" rx="4" fill="#020617" stroke="#334155" stroke-width="1.5" />
+
+    <g class="oled-ok" opacity="0">
+      <text x="646" y="223" font-family="ui-monospace, Consolas, monospace" font-size="9" font-weight="700" fill="#38BDF8">ALCOLOCK • LIVE</text>
+      <line x1="646" y1="228" x2="746" y2="228" stroke="#1E293B" stroke-width="1" />
+      <text x="696" y="253" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="700" fill="#22C55E">OK  12%</text>
+      <text x="696" y="268" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="600" fill="#94A3B8">AER CURAT (0-20%)</text>
+      <rect x="648" y="279" width="96" height="8" rx="3" fill="#1E293B" />
+      <rect x="648" y="279" width="18" height="8" rx="3" fill="#22C55E" />
+    </g>
+
+    <g class="oled-warn" opacity="0">
+      <text x="646" y="223" font-family="ui-monospace, Consolas, monospace" font-size="9" font-weight="700" fill="#38BDF8">ALCOLOCK • LIVE</text>
+      <line x1="646" y1="228" x2="746" y2="228" stroke="#1E293B" stroke-width="1" />
+      <text x="696" y="253" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="700" fill="#F59E0B">ATENTIE</text>
+      <text x="696" y="268" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="600" fill="#94A3B8">NIVEL: 38% (BIP)</text>
+      <rect x="648" y="279" width="96" height="8" rx="3" fill="#1E293B" />
+      <rect x="648" y="279" width="44" height="8" rx="3" fill="#F59E0B" />
+    </g>
+
+    <g class="oled-alarm" opacity="0">
+      <rect x="640" y="210" width="112" height="88" rx="3" fill="#450A0A" opacity="0.45" />
+      <text x="646" y="223" font-family="ui-monospace, Consolas, monospace" font-size="9" font-weight="700" fill="#FCA5A5">ALCOLOCK • ALERT</text>
+      <line x1="646" y1="228" x2="746" y2="228" stroke="#7F1D1D" stroke-width="1" />
+      <text x="696" y="253" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="700" fill="#EF4444">ALARMA!</text>
+      <text x="696" y="268" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="600" fill="#FCA5A5">NIVEL: 76% • CSV</text>
+      <rect x="648" y="279" width="96" height="8" rx="3" fill="#1E293B" />
+      <rect x="648" y="279" width="80" height="8" rx="3" fill="#EF4444" />
+    </g>
+
+    <text x="696" y="346" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#CBD5E1">OLED I2C</text>
+    <text x="696" y="362" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="500" fill="#64748B">SSD1306 • 0x3C</text>
+  </g>
+
+  
+  <path class="wire wire-1" stroke="#F97316" d="M 182 259 C 215 259, 225 266, 267 266" />
+  <path class="wire wire-1" stroke="#EF4444" d="M 182 235 C 210 235, 220 254, 267 254" />
+  <path class="wire wire-1" stroke="#94A3B8" d="M 182 283 C 215 283, 225 290, 267 290" />
+  <path class="wire wire-2" stroke="#EAB308" d="M 182 223 C 225 134, 445 134, 486 249" />
+  <path class="wire wire-2" stroke="#10B981" d="M 182 295 C 220 330, 420 335, 472 300" />
+  <path class="wire wire-3" stroke="#38BDF8" d="M 182 211 C 260 96, 610 96, 686 192" />
+  <path class="wire wire-3" stroke="#2DD4BF" d="M 182 247 C 275 114, 635 114, 704 192" />
+
+  
+  <g transform="translate(40, 404)">
+    <rect x="0" y="0" width="720" height="5" rx="2.5" fill="#1E293B" />
+    <rect x="0" y="0" width="720" height="5" rx="2.5" fill="#2DD4BF" class="prog-bar" />
+  </g>
+  <text x="40" y="425" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="600" fill="#94A3B8">1. COMPONENTE</text>
+  <text x="275" y="425" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="600" fill="#94A3B8">2. CABLARE</text>
+  <text x="455" y="425" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="600" fill="#94A3B8">3. DETECȚIE (OK → ATENȚIE → ALARMĂ)</text>
+</svg>
